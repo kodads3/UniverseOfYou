@@ -1,0 +1,1928 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020108;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+#universo {
+    position: fixed;
+    inset: 0;
+}
+
+canvas {
+    display: block;
+    touch-action: none;
+}
+
+.titulo {
+    position: fixed;
+    top: 35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    padding: 0 20px;
+}
+
+.titulo h1 {
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 7px;
+    color: #f2e4ff;
+    text-shadow: 0 0 25px #b77aff;
+}
+
+.titulo p {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #c9b6df;
+}
+
+.instrucciones {
+    position: fixed;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #b7a6cd;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+
+    .titulo h1 {
+        font-size: 19px;
+        letter-spacing: 4px;
+    }
+
+    .titulo p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .instrucciones {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+html, body {
+    overscroll-behavior: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#universo,
+#universo canvas {
+    touch-action: none;
+}
+#salirOrbita {
+    position: fixed;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 22px;
+    background: rgba(35, 15, 65, 0.85);
+    border: 1px solid #b875ff;
+    border-radius: 25px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 20;
+    display: none;
+}
+
+/* MENÚ PRINCIPAL DEL UNIVERSO */
+
+.menu-universo {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(18, 5, 38, 0.88);
+    border: 1px solid #a855f7;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+    z-index: 30;
+}
+
+.menu-universo button {
+    width: 85px;
+    padding: 10px 5px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: #ead5ff;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-universo button span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #d18aff;
+}
+
+.menu-universo button:hover {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: #c084fc;
+}
+
+
+/* PANEL DE PLANETAS */
+
+.panel-planetas {
+    position: fixed;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(390px, 92vw);
+    box-sizing: border-box;
+    padding: 18px;
+    background: rgba(18, 5, 38, 0.94);
+    border: 1px solid #a855f7;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
+    z-index: 40;
+    display: none;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.panel-planetas.activo {
+    display: block;
+}
+
+.encabezado-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.encabezado-panel h2 {
+    font-size: 15px;
+    color: #ead5ff;
+    font-weight: normal;
+}
+
+#cerrarPlanetas {
+    background: transparent;
+    border: none;
+    color: #e4baff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#listaPlanetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.tarjeta-planeta {
+    background: rgba(130, 45, 210, 0.15);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    border-radius: 12px;
+    padding: 12px 3px;
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tarjeta-planeta:hover {
+    background: rgba(168, 85, 247, 0.4);
+    border-color: #d8aaff;
+    box-shadow: 0 0 15px #9333ea;
+}
+
+.mini-planeta {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset -10px -5px 15px rgba(0, 0, 0, 0.7);
+}
+
+
+/* REUBICAR ELEMENTOS ANTERIORES */
+
+.instrucciones {
+    bottom: 110px;
+    width: 90%;
+    text-align: center;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+#salirOrbita {
+    bottom: 145px;
+}
+
+
+/* ADAPTACIÓN PARA TELÉFONO */
+
+@media (max-width: 600px) {
+
+    .menu-universo {
+        width: 90%;
+        box-sizing: border-box;
+        justify-content: space-around;
+        gap: 3px;
+        bottom: 15px;
+    }
+
+    .menu-universo button {
+        width: 23%;
+        font-size: 10px;
+    }
+
+    .menu-universo button span {
+        font-size: 21px;
+    }
+
+    .panel-planetas {
+        padding: 12px;
+    }
+
+    .mini-planeta {
+        width: 36px;
+        height: 36px;
+    }
+
+    .tarjeta-planeta {
+        font-size: 10px;
+    }
+
+}
+/* TARJETA ESPECIAL DE VALENTINA */
+
+.tarjeta-valentina {
+    grid-column: 1 / -1;
+    background: linear-gradient(
+        135deg,
+        #3c1053,
+        #711b65,
+        #3c1053
+    );
+    border: 1px solid #ffd700;
+    color: #ffe6a3;
+    padding: 15px;
+    box-shadow: 0 0 15px #ff43b755;
+    font-size: 13px;
+}
+
+.tarjeta-valentina .mini-planeta {
+    width: 50px;
+    height: 50px;
+    box-shadow:
+        0 0 15px #ff40c8,
+        inset -10px -5px 15px #35004d;
+}
+
+.tarjeta-valentina:hover {
+    border-color: #fff1b0;
+    box-shadow: 0 0 25px #ff40c8;
+}
+
+/* BIENVENIDA ESPECIAL DE VALENTINA */
+
+#bienvenidaValentina {
+
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -15px);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(50, 5, 45, 0.85),
+        transparent 75%
+    );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 1.5s ease;
+    z-index: 25;
+
+}
+
+#bienvenidaValentina.visible {
+
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+
+}
+
+#bienvenidaValentina span {
+
+    color: #ffe1a0;
+    font-size: 11px;
+    letter-spacing: 4px;
+
+}
+
+#bienvenidaValentina h2 {
+
+    color: #ffc0e8;
+    font-size: 38px;
+    letter-spacing: 9px;
+    margin: 12px 0;
+    font-weight: normal;
+
+    text-shadow:
+        0 0 15px #ff309f,
+        0 0 35px #ff309f;
+
+}
+
+#bienvenidaValentina p {
+
+    color: #ffe6f6;
+    font-size: 15px;
+    line-height: 1.8;
+
+}
+
+@media (max-width: 600px) {
+
+    #bienvenidaValentina h2 {
+
+        font-size: 27px;
+        letter-spacing: 5px;
+
+    }
+
+    #bienvenidaValentina p {
+
+        font-size: 12px;
+
+    }
+
+}
+#bienvenidaValentina {
+    transition: opacity 1.5s ease,
+                transform 1.5s ease;
+}
+
+/* BOTÓN EXCLUSIVO DE VALENTINA */
+
+#botonCorazonValentina {
+
+    position: fixed;
+    top: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 12px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #71134e,
+        #380c50
+    );
+
+    border: 1px solid #ffd78b;
+    border-radius: 30px;
+
+    color: #ffe0ef;
+    font-size: 13px;
+    white-space: nowrap;
+
+    box-shadow: 0 0 20px #ff309f55;
+
+    cursor: pointer;
+    z-index: 26;
+
+    display: none;
+
+}
+
+
+/* VENTANA ROMÁNTICA */
+
+#ventanaCorazonValentina {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(5, 1, 12, 0.92);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease,
+                visibility 0.8s ease;
+
+    z-index: 100;
+
+}
+
+#ventanaCorazonValentina.visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+}
+
+
+/* DISEÑO DE LA CARTA */
+
+.cartaValentina {
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 85dvh;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    touch-action: pan-y;
+
+    user-select: text;
+    -webkit-user-select: text;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #40123f,
+        #13071f 70%
+    );
+
+    border: 1px solid #d69b6c;
+    border-radius: 25px;
+
+    box-shadow: 0 0 35px #ff309f33;
+
+    transform: translateY(15px);
+
+    transition: transform 0.8s ease;
+
+}
+
+#ventanaCorazonValentina.visible .cartaValentina {
+
+    transform: translateY(0);
+
+}
+
+
+/* CORAZÓN ANIMADO */
+
+.corazonLuminoso {
+
+    font-size: 65px;
+    color: #ff55b5;
+
+    text-shadow:
+        0 0 15px #ff309f,
+        0 0 30px #ff309f;
+
+}
+
+#ventanaCorazonValentina.visible .corazonLuminoso {
+
+    animation: latidoValentina 2s infinite;
+
+}
+
+@keyframes latidoValentina {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+}
+
+
+/* TEXTOS DE LA CARTA */
+
+.subtituloCarta {
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #ffda95;
+
+}
+
+.cartaValentina h2 {
+
+    color: #ffc0e8;
+    font-size: 28px;
+    font-weight: normal;
+
+    margin: 20px 0;
+
+}
+
+.contenidoCarta p {
+
+    color: #f4d7e9;
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+}
+
+.contenidoCarta .firmaCarta {
+
+    color: #ffda95;
+    font-style: italic;
+
+}
+
+
+/* BOTÓN PARA REGRESAR */
+
+#cerrarCorazonValentina {
+
+    padding: 12px 20px;
+
+    background: #35102e;
+
+    border: 1px solid #b870ad;
+    border-radius: 25px;
+
+    color: #ffc0e8;
+
+    cursor: pointer;
+
+}
+
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media (max-width: 600px) {
+
+    #botonCorazonValentina {
+
+        top: 105px;
+        font-size: 11px;
+        padding: 10px 16px;
+
+    }
+
+    .cartaValentina {
+
+        padding: 20px;
+
+    }
+
+    .corazonLuminoso {
+
+        font-size: 45px;
+
+    }
+
+    .cartaValentina h2 {
+
+        font-size: 24px;
+
+    }
+
+    .contenidoCarta p {
+
+        font-size: 13px;
+
+    }
+
+}
+
+/* VENTANA DESCUBRIR */
+
+#ventanaDescubrir {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(5, 1, 12, 0.94);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.6s ease,
+                visibility 0.6s ease;
+
+    z-index: 100;
+
+}
+
+#ventanaDescubrir.visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+}
+
+.panelDescubrir {
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 85dvh;
+
+    overflow-y: auto;
+    touch-action: pan-y;
+
+    padding: 22px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        160deg,
+        #28103e,
+        #10071e
+    );
+
+    border: 1px solid #a85cd9;
+    border-radius: 24px;
+
+    text-align: center;
+
+    box-shadow: 0 0 30px #a855f733;
+
+}
+
+.panelDescubrir h2 {
+
+    color: #e8c5ff;
+    font-size: 23px;
+    letter-spacing: 4px;
+    font-weight: normal;
+
+}
+
+.subtituloDescubrir {
+
+    color: #c6a5dc;
+    font-size: 12px;
+    margin: 12px 0 20px;
+
+}
+
+
+/* CUADRÍCULA DE PLANETAS */
+
+#listaDescubrir {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+}
+
+.tarjetaDescubrir {
+
+    background: #21102f;
+
+    border: 1px solid #56346e;
+    border-radius: 12px;
+
+    color: #ead6ff;
+
+    padding: 10px 5px;
+
+    font-size: 11px;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+}
+
+.tarjetaDescubrir.activa {
+
+    border-color: #ffd78b;
+    background: #48204e;
+
+}
+
+.esferaDescubrir {
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow:
+        inset -10px -6px 15px #0009,
+        0 0 10px #c678ff33;
+
+}
+
+.tarjetaDescubrir.especial {
+
+    border-color: #d8ad58;
+    color: #ffda95;
+
+}
+
+
+/* INFORMACIÓN DEL PLANETA */
+
+#informacionDescubrir {
+
+    margin-top: 20px;
+    padding-top: 18px;
+
+    border-top: 1px solid #56346e;
+
+}
+
+#nombreDescubrir {
+
+    color: #ffc3e7;
+    font-size: 24px;
+    font-weight: normal;
+
+}
+
+#temaDescubrir {
+
+    display: block;
+    color: #ffda95;
+    font-size: 12px;
+    margin-top: 8px;
+
+}
+
+#datoDescubrir {
+
+    color: #e2d0f0;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0;
+
+}
+
+#mensajeDescubrir {
+
+    background: #351332;
+
+    color: #ffcce9;
+
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+}
+
+#cerrarDescubrir {
+
+    margin-top: 20px;
+    padding: 12px 20px;
+
+    background: #301440;
+
+    border: 1px solid #a85cd9;
+    border-radius: 25px;
+
+    color: #ead6ff;
+    cursor: pointer;
+
+}
+
+@media (max-width: 600px) {
+
+    .panelDescubrir {
+
+        padding: 15px;
+
+    }
+
+    .esferaDescubrir {
+
+        width: 35px;
+        height: 35px;
+
+    }
+
+    .panelDescubrir h2 {
+
+        font-size: 19px;
+
+    }
+
+}
+
+/* VENTANA DE CARTAS SECRETAS */
+
+#ventanaCartaSecreta {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(7, 2, 12, 0.94);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease,
+                visibility 0.8s ease;
+
+    z-index: 110;
+
+}
+
+#ventanaCartaSecreta.visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+}
+
+
+/* PANEL DE LECTURA */
+
+.panelCartaSecreta {
+
+    width: 100%;
+    max-width: 450px;
+    max-height: 85dvh;
+
+    overflow-y: auto;
+    touch-action: pan-y;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #38241f,
+        #160b1e 75%
+    );
+
+    border: 1px solid #d8ae69;
+    border-radius: 25px;
+
+    box-shadow: 0 0 40px #e8b45c33;
+
+    transform: scale(0.9);
+
+    transition: transform 0.8s ease;
+
+}
+
+#ventanaCartaSecreta.visible .panelCartaSecreta {
+
+    transform: scale(1);
+
+}
+
+
+/* SOBRE ANIMADO */
+
+.iconoCartaSecreta {
+
+    font-size: 65px;
+    margin-bottom: 20px;
+
+    filter: drop-shadow(0 0 15px #ffbd65);
+
+}
+
+#ventanaCartaSecreta.visible .iconoCartaSecreta {
+
+    animation: flotarCartaSecreta 3s ease-in-out infinite;
+
+}
+
+@keyframes flotarCartaSecreta {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* TEXTOS */
+
+#estadoCartaSecreta {
+
+    color: #e9c280;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+}
+
+#tituloCartaSecreta {
+
+    color: #ffe1ac;
+
+    font-size: 27px;
+    font-weight: normal;
+
+    margin: 20px 0 10px;
+
+}
+
+#origenCartaSecreta {
+
+    color: #c5a67f;
+    font-size: 12px;
+
+}
+
+.lineaCartaSecreta {
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d8ae69,
+        transparent
+    );
+
+    margin: 25px 0;
+
+}
+
+#mensajeCartaSecreta {
+
+    color: #f4e3d2;
+
+    font-size: 16px;
+    line-height: 1.9;
+    font-style: italic;
+
+    white-space: pre-wrap;
+
+}
+
+.firmaCartaSecreta {
+
+    color: #e9c280;
+
+    font-style: italic;
+
+    margin-top: 25px;
+
+}
+
+.recuerdoGuardado {
+
+    color: #d8ae69;
+    font-size: 11px;
+
+    margin: 25px 0 15px;
+
+}
+
+
+/* BOTÓN PARA CERRAR */
+
+#cerrarCartaSecreta {
+
+    padding: 12px 20px;
+
+    background: #30201f;
+
+    border: 1px solid #d8ae69;
+    border-radius: 25px;
+
+    color: #ffe1ac;
+
+    cursor: pointer;
+
+}
+
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media (max-width: 600px) {
+
+    .panelCartaSecreta {
+
+        padding: 22px;
+
+    }
+
+    .iconoCartaSecreta {
+
+        font-size: 50px;
+
+    }
+
+    #tituloCartaSecreta {
+
+        font-size: 23px;
+
+    }
+
+    #mensajeCartaSecreta {
+
+        font-size: 14px;
+
+    }
+
+}
+
+/* ÁLBUM OUR MEMORIES */
+
+#ventanaRecuerdos {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(7, 2, 12, 0.95);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.6s ease,
+                visibility 0.6s ease;
+
+    z-index: 105;
+
+}
+
+#ventanaRecuerdos.visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+}
+
+
+/* PANEL PRINCIPAL */
+
+.panelRecuerdos {
+
+    width: 100%;
+    max-width: 450px;
+    max-height: 85dvh;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    touch-action: pan-y;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #35203a,
+        #13091e 75%
+    );
+
+    border: 1px solid #d8ae69;
+    border-radius: 25px;
+
+    box-shadow: 0 0 35px #d8ae6922;
+
+}
+
+.iconoRecuerdos {
+
+    font-size: 45px;
+
+    filter: drop-shadow(0 0 10px #ffbd65);
+
+    margin-bottom: 10px;
+
+}
+
+.panelRecuerdos h2 {
+
+    color: #ffda95;
+    font-size: 27px;
+    font-weight: normal;
+
+}
+
+.subtituloRecuerdos {
+
+    color: #cdb2df;
+    font-size: 13px;
+    font-style: italic;
+
+    margin: 12px 0 20px;
+
+}
+
+
+/* PROGRESO DE RECUERDOS */
+
+#contadorRecuerdos {
+
+    color: #e5bc79;
+    font-size: 12px;
+
+}
+
+.barraRecuerdos {
+
+    height: 6px;
+
+    background: #39223d;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin: 12px 0 25px;
+
+}
+
+#progresoRecuerdos {
+
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #b98043,
+        #ffda95
+    );
+
+    border-radius: 10px;
+
+    transition: width 0.8s ease;
+
+}
+
+
+/* LISTA DE RECUERDOS */
+
+#listaRecuerdos {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.tarjetaRecuerdo {
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px;
+
+    background: #2e1c2c;
+
+    border: 1px solid #927044;
+    border-radius: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+.iconoTarjetaRecuerdo {
+
+    font-size: 28px;
+
+}
+
+.textosTarjetaRecuerdo {
+
+    flex: 1;
+
+}
+
+.tituloRecuerdo {
+
+    color: #ffe0aa;
+    font-size: 14px;
+
+    margin-bottom: 6px;
+
+}
+
+.origenRecuerdo {
+
+    color: #bda38e;
+    font-size: 11px;
+
+}
+
+
+/* RECUERDOS NO DESCUBIERTOS */
+
+.tarjetaRecuerdo.bloqueada {
+
+    background: #191220;
+
+    border-color: #35273e;
+
+    opacity: 0.65;
+
+    cursor: default;
+
+}
+
+.tarjetaRecuerdo.bloqueada .tituloRecuerdo {
+
+    color: #a18ba9;
+
+}
+
+
+/* MENSAJE ESPECIAL */
+
+#mensajeAlbumCompleto {
+
+    color: #ffda95;
+
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+
+    margin-top: 20px;
+
+}
+
+
+/* BOTÓN REGRESAR */
+
+#cerrarRecuerdos {
+
+    margin-top: 20px;
+
+    padding: 12px 20px;
+
+    background: #30201f;
+
+    border: 1px solid #d8ae69;
+    border-radius: 25px;
+
+    color: #ffe1ac;
+
+    cursor: pointer;
+
+}
+
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media (max-width: 600px) {
+
+    .panelRecuerdos {
+
+        padding: 18px;
+
+    }
+
+    .panelRecuerdos h2 {
+
+        font-size: 23px;
+
+    }
+
+    .tarjetaRecuerdo {
+
+        padding: 12px;
+
+    }
+
+    .tituloRecuerdo {
+
+        font-size: 12px;
+
+    }
+
+    .iconoTarjetaRecuerdo {
+
+        font-size: 23px;
+
+    }
+
+}
+.menu-universo button {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+@media (max-width: 600px) {
+
+    .menu-universo {
+
+        gap: 4px;
+
+    }
+
+    .menu-universo button {
+
+        font-size: 9px;
+
+        padding: 8px 3px;
+
+    }
+
+    .menu-universo button span {
+
+        font-size: 18px;
+
+    }
+
+}
+/* BOTÓN DE MÚSICA AMBIENTAL */
+
+#textoSonido {
+
+    font-size: inherit;
+
+}
+
+#btnSonido.activo {
+
+    color: #ffb8ef;
+
+}
+
+#btnSonido.activo span {
+
+    color: #ff80d5;
+
+    text-shadow: 0 0 12px #ff40b5;
+
+    animation: pulsoMusical 2s infinite;
+
+}
+
+@keyframes pulsoMusical {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+/* PORTADA CINEMATOGRÁFICA */
+
+#portadaUniverso {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+
+        ellipse at center,
+
+        rgba(35, 5, 65, 0.25),
+
+        rgba(5, 1, 15, 0.85)
+
+    );
+
+    transition: opacity 2s ease,
+                visibility 2s ease;
+
+}
+
+
+/* DESAPARICIÓN DE LA PORTADA */
+
+#portadaUniverso.oculta {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.contenidoPortada {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 650px;
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+    
+    scrollbar-width: none;
+
+    touch-action: pan-y;
+
+    text-align: center;
+
+}
+
+
+/* DEDICATORIA */
+
+.dedicatoriaPortada {
+
+    display: block;
+
+    color: #ffda95;
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    animation: aparecerPortada 2s ease both;
+
+}
+
+
+/* ESTRELLA CENTRAL */
+
+.simboloPortada {
+
+    color: #ffd280;
+
+    font-size: 85px;
+
+    margin: 25px 0;
+
+    text-shadow:
+
+        0 0 20px #ffb340,
+
+        0 0 50px #ff40b5,
+
+        0 0 80px #a855f7;
+
+    animation: respirarPortada 4s ease-in-out infinite;
+
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.tituloPortada {
+
+    color: #f5ddff;
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    font-weight: normal;
+
+    letter-spacing: 8px;
+
+    text-shadow: 0 0 25px #b855ff;
+
+    animation: aparecerPortada 2s 0.5s ease both;
+
+}
+
+.tituloPortada span {
+
+    display: block;
+
+    color: #ffe5f7;
+
+    font-size: 65px;
+
+    letter-spacing: 12px;
+
+    margin-top: 10px;
+
+}
+
+
+/* SEPARADOR DORADO */
+
+.lineaPortada {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    color: #ffda95;
+
+    margin: 25px 0;
+
+}
+
+.lineaPortada::before,
+.lineaPortada::after {
+
+    content: "";
+
+    width: 65px;
+
+    height: 1px;
+
+    background: #d8ae69;
+
+}
+
+
+/* FRASE ROMÁNTICA */
+
+.frasePortada {
+
+    color: #f3d5ff;
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    font-style: italic;
+
+    animation: aparecerPortada 2s 1s ease both;
+
+}
+
+
+/* BOTÓN COMENZAR */
+
+#comenzarViaje {
+
+    margin-top: 35px;
+
+    padding: 16px 30px;
+
+    max-width: 100%;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #6825ad,
+
+        #b82d91
+
+    );
+
+    border: 1px solid #e4b1ff;
+
+    border-radius: 35px;
+
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 0 20px #a855f766,
+
+        0 0 40px #ff40b533;
+
+    animation: aparecerPortada 2s 1.5s ease both;
+
+    transition: box-shadow 0.4s ease;
+
+}
+
+#comenzarViaje:hover {
+
+    box-shadow:
+
+        0 0 30px #a855f7,
+
+        0 0 60px #ff40b566;
+
+}
+
+
+/* TEXTOS INFERIORES */
+
+.avisoSonidoPortada {
+
+    color: #d4b5e8;
+
+    font-size: 11px;
+
+    margin-top: 15px;
+
+    animation: aparecerPortada 2s 2s ease both;
+
+}
+
+.firmaPortada {
+
+    color: #e9c8f5;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    margin-top: 35px;
+
+    animation: aparecerPortada 2s 2.5s ease both;
+
+}
+
+
+/* ANIMACIONES */
+
+@keyframes aparecerPortada {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes respirarPortada {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.12);
+
+    }
+
+}
+
+/* PARTÍCULAS DE LA PORTADA */
+
+#estrellasPortada {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+}
+
+.particulaPortada {
+
+    position: absolute;
+
+    bottom: -10px;
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #ffdc91;
+
+    box-shadow:
+
+        0 0 6px #ffb340,
+
+        0 0 12px #ffdc91;
+
+    animation: subirParticula linear infinite;
+
+}
+
+@keyframes subirParticula {
+
+    0% {
+
+        transform: translateY(0);
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 0.9;
+
+    }
+
+    80% {
+
+        opacity: 0.7;
+
+    }
+
+    100% {
+
+        transform: translateY(-110vh);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* PORTADA PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .dedicatoriaPortada {
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+
+    }
+
+    .simboloPortada {
+
+        font-size: 65px;
+
+        margin: 20px 0;
+
+    }
+
+    .tituloPortada {
+
+        font-size: 22px;
+
+        letter-spacing: 5px;
+
+    }
+
+    .tituloPortada span {
+
+        font-size: 45px;
+
+        letter-spacing: 8px;
+
+    }
+
+    .frasePortada {
+
+        font-size: 15px;
+
+    }
+
+    #comenzarViaje {
+
+        font-size: 13px;
+
+        padding: 15px 22px;
+
+    }
+
+    .firmaPortada {
+
+        font-size: 11px;
+
+        margin-top: 25px;
+
+    }
+
+}
+.contenidoPortada::-webkit-scrollbar {
+    display: none;
+}
+/* OCULTAR INTERFAZ DURANTE LA PORTADA */
+
+body:has(#portadaUniverso:not(.oculta)) .titulo,
+body:has(#portadaUniverso:not(.oculta)) .instrucciones,
+body:has(#portadaUniverso:not(.oculta)) .menu-universo,
+body:has(#portadaUniverso:not(.oculta)) #salirOrbita {
+
+    opacity: 0;
+    pointer-events: none;
+
+}
+
+/* APARICIÓN SUAVE DE LA INTERFAZ */
+
+.titulo,
+.instrucciones,
+.menu-universo,
+#salirOrbita {
+
+    transition: opacity 2s ease;
+
+}

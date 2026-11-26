@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Universe of You</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- PORTADA CINEMATOGRÁFICA -->
+
+    <div id="portadaUniverso">
+
+        <div id="estrellasPortada"></div>
+
+        <div class="contenidoPortada">
+
+            <span class="dedicatoriaPortada">
+                ✦ CREADO PARA TI AMOR ✦
+            </span>
+
+            <div class="simboloPortada">
+                ✧
+            </div>
+
+            <h1 class="tituloPortada">
+
+                THE UNIVERSE
+
+                <span>OF YOU</span>
+
+            </h1>
+
+            <div class="lineaPortada">
+                ✦
+            </div>
+
+            <p class="frasePortada">
+
+                Entre millones de estrellas,<br>
+                mi universo siempre serás tú.
+
+            </p>
+
+            <button id="comenzarViaje">
+
+                ✧ Comenzar viaje ✧
+
+            </button>
+
+            <p class="avisoSonidoPortada">
+
+                ♫ Puedes activar y desactivar el sonido ♫
+
+            </p>
+
+            <p class="firmaPortada">
+
+                Para mi Valentina, con todo mi amor.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+     <button id="salirOrbita">
+        ✦ Exploración libre ✦
+    </button>
+
+    <!-- VENTANA DESCUBRIR -->
+
+    <div id="ventanaDescubrir">
+
+        <div class="panelDescubrir">
+
+            <h2>✧ DESCUBRIR ✧</h2>
+
+            <p class="subtituloDescubrir">
+                Cada mundo tiene una historia.
+            </p>
+
+            <div id="listaDescubrir"></div>
+
+            <div id="informacionDescubrir">
+
+                <h3 id="nombreDescubrir"></h3>
+
+                <span id="temaDescubrir"></span>
+
+                <p id="datoDescubrir"></p>
+
+                <p id="mensajeDescubrir"></p>
+
+            </div>
+
+            <button id="cerrarDescubrir">
+                ✧ Volver al universo ✧
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- VENTANA DE CARTAS SECRETAS -->
+
+    <div id="ventanaCartaSecreta">
+
+        <div class="panelCartaSecreta">
+
+            <div class="iconoCartaSecreta">
+                💌
+            </div>
+
+            <span id="estadoCartaSecreta">
+                ✦ HAS ENCONTRADO UN RECUERDO ✦
+            </span>
+
+            <h2 id="tituloCartaSecreta"></h2>
+
+            <p id="origenCartaSecreta"></p>
+
+            <div class="lineaCartaSecreta"></div>
+
+            <p id="mensajeCartaSecreta"></p>
+
+            <p class="firmaCartaSecreta">
+                Siempre tuyo, Gabriel.
+            </p>
+
+            <p class="recuerdoGuardado">
+                ✓ Recuerdo guardado
+            </p>
+
+            <button id="cerrarCartaSecreta">
+                ✧ Continuar explorando ✧
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ÁLBUM DE RECUERDOS -->
+
+    <div id="ventanaRecuerdos">
+
+        <div class="panelRecuerdos">
+
+            <div class="iconoRecuerdos">
+                💌
+            </div>
+
+            <h2>✧ Our Memories ✧</h2>
+
+            <p class="subtituloRecuerdos">
+                Pequeños recuerdos de un amor infinito.
+            </p>
+
+            <p id="contadorRecuerdos">
+                0 de 5 recuerdos encontrados
+            </p>
+
+            <div class="barraRecuerdos">
+
+                <div id="progresoRecuerdos"></div>
+
+            </div>
+
+            <div id="listaRecuerdos"></div>
+
+            <p id="mensajeAlbumCompleto"></p>
+
+            <button id="cerrarRecuerdos">
+                ✧ Volver al universo ✧
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="universo"></div>
+
+    <div class="titulo">
+        <h1>THE UNIVERSE OF YOU</h1>
+        <p>Un universo infinito y una sola razón para existir: tú, mi amor.</p>
+    </div>
+
+    <div class="instrucciones" id="instrucciones">
+        Explora el universo
+    </div>
+
+
+<!-- PANEL DE PLANETAS -->
+
+<div id="panelPlanetas" class="panel-planetas">
+
+    <div class="encabezado-panel">
+
+        <h2>Selecciona tu destino</h2>
+
+        <button id="cerrarPlanetas">✕</button>
+
+    </div>
+
+    <div id="listaPlanetas"></div>
+
+    </div>
+
+
+    <!-- MENÚ PRINCIPAL -->
+
+    <nav class="menu-universo">
+
+        <button id="btnPlanetas">
+            <span>🪐</span>
+            Planetas
+        </button>
+
+        <button id="btnInicio">
+            <span>⌂</span>
+            Inicio
+        </button>
+
+        <button id="btnSonido">
+
+            <span id="iconoSonido">♫</span>
+
+            <small id="textoSonido">Sonido</small>
+
+        </button>
+
+        <button id="btnDescubrir">
+            <span>✧</span>
+            Descubrir
+        </button>
+
+        <button id="btnRecuerdos">
+            <span>💌</span>
+            Recuerdos
+        </button>
+
+    </nav>
+
+
+    <!-- BIENVENIDA AL PLANETA VALENTINA -->
+
+    <div id="bienvenidaValentina">
+
+        <span>✦ HAS LLEGADO A ✦</span>
+
+        <h2>VALENTINA</h2>
+
+        <p>
+            Entre millones de mundos,<br>
+            siempre elegiría el tuyo.
+        </p>
+
+    </div>
+
+
+<!-- CORAZÓN DEL PLANETA VALENTINA -->
+
+<button id="botonCorazonValentina">
+    ♥ El corazón de este mundo
+</button>
+
+
+    <!-- CARTA ROMÁNTICA -->
+
+    <div id="ventanaCorazonValentina">
+
+        <div class="cartaValentina">
+
+            <div class="corazonLuminoso">
+                ♥
+            </div>
+
+            <span class="subtituloCarta">
+                ✦ EL CORAZÓN DE ESTE MUNDO ✦
+            </span>
+
+            <h2>Para mi Valentina</h2>
+
+            <div class="contenidoCarta">
+
+                <p>
+                    De todos los mundos que podría haber
+                    creado, ninguno tendría sentido
+                    si tú no existieras.
+                </p>
+
+                <p>
+                    Las dos lunas somos nosotros,
+                    los anillos representan nuestro beso
+                    y cada estrellita guarda un pedacito
+                    de lo que somos.
+                </p>
+
+                <p>
+                    Aunque exista una distancia entre
+                    nosotros, siempre habrá un universo
+                    en el que podamos encontrarnos.
+                </p>
+
+                <p>
+                    Este pequeño universo es mío,
+                    pero su corazón siempre será tuyo.
+                    Te amo, mi bebé tikitita.
+                </p>
+
+                <p class="firmaCarta">
+                    Siempre tuyo, Gabriel.
+                </p>
+
+            </div>
+
+            <button id="cerrarCorazonValentina">
+                ✧ Volver al universo ✧
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MÚSICA AMBIENTAL DEL UNIVERSO -->
+
+    <audio id="musicaUniverso" loop preload="auto">
+
+        <source src="audio/universo.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
